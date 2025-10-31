@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>linhlekha - Portfolio 25</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 1000;
+            background: rgba(0, 20, 40, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 12px;
+            font-weight: normal;
+            opacity: 0.7;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .nav-resume {
+            padding: 10px 25px;
+            border: 2px solid #fff;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .nav-resume:hover {
+            background: #fff;
+            color: #001428 !important;
+            opacity: 1 !important;
+        }
+
+        /* Hero Section */
+        /* Sửa lại class .hero trong CSS của bạn */
+        .hero {
+            height: 100vh;
+            
+            /* THAY THẾ DÒNG 'background: linear-gradient(...)' BẰNG CÁC DÒNG SAU: */
+            
+            /* Dòng 1: Lớp phủ màu gradient (với độ mờ) */
+            background-image: linear-gradient(180deg, rgba(0, 20, 40, 0.6) 0%, rgba(0, 58, 92, 0.5) 50%, rgba(0, 20, 40, 0.6) 100%),
+            /* Dòng 2: Hình ảnh của bạn (nằm dưới lớp gradient) */
+                url('./Images/By Nano_Chuoi.png'); /* <-- THAY ĐÚNG ĐƯỜNG DẪN ẢNH CỦA BẠN */
+            
+            background-size: cover;         /* Đảm bảo ảnh nền lấp đầy */
+            background-position: center;    /* Căn giữa ảnh nền */
+            background-repeat: no-repeat;   /* Không lặp lại ảnh */
+
+            /* Giữ nguyên các thuộc tính còn lại */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent);
+            background-size: 200px 200px;
+            animation: drift 20s infinite linear;
+            opacity: 0.3;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-200px, 200px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px;
+        }
+
+        .hero-center {
+            position: absolute;
+            top: 45%;
+            right: 100px;
+            transform: translateY(-50%);
+            text-align: right;
+            z-index: 5;
+        }
+
+        .hero-text {
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-align: right;
+            line-height: 1.6;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-text strong {
+            font-size: 42px;
+            letter-spacing: 6px;
+            font-weight: bold;
+        }
+
+        .hero-bottom {
+            align-self: flex-start;
+            z-index: 5;
+            padding-bottom: 30px;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: bold;
+            line-height: 1.2;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-title .light {
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 56px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        /* About Section */
+        .about {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #001428 0%, #002040 100%);
+            padding: 100px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 100, 150, 0.1), transparent);
+            animation: glow 10s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 60px;
+            letter-spacing: 4px;
+        }
+
+        .section-title span {
+            font-weight: normal;
+            opacity: 0.7;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            flex: 0 0 650px;
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(20, 80, 120, 0.3) 0%, rgba(50, 120, 160, 0.3) 100%);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* Projects Section */
+        .projects {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #002040 0%, #001428 100%);
+            padding: 100px 50px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .projects-header {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 500px;
+        }
+
+        .projects-title {
+            font-size: 72px;
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+            line-height: 1.1;
+        }
+
+        .projects-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.85;
+        }
+
+        .projects-grid {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            display: flex;
+            gap: 20px;
+            max-width: 800px;
+        }
+
+        .project-card {
+            width: 250px;
+            height: 180px;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            background: rgba(30, 60, 90, 0.3);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-card-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+
+        /* Contact Section */
+        .contact {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #001428 0%, #000810 100%);
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+
+        .contact-item p {
+            line-height: 1.8;
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 2px solid #fff;
+            color: #fff;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .social-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 2px solid #fff;
+            padding-bottom: 5px;
+            transition: opacity 0.3s;
+        }
+
+        .social-link:hover {
+            opacity: 0.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #000810;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .hero-content {
+                padding: 120px 20px 60px;
+            }
+
+            .hero-image-container {
+                object-position: center;
+            }
+
+            .hero-center {
+                position: relative;
+                right: 0;
+                top: 0;
+                transform: none;
+                text-align: center;
+                margin-bottom: 80px;
+            }
+
+            .hero-text {
+                font-size: 14px;
+                text-align: center;
+            }
+
+            .hero-text strong {
+                font-size: 28px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .projects {
+                padding: 80px 20px 200px;
+            }
+
+            .projects-title {
+                font-size: 48px;
+            }
+
+            .projects-desc {
+                font-size: 13px;
+            }
+
+            .projects-grid {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin-top: 40px;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .project-card {
+                width: 100%;
+                height: 200px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-image {
+                flex: 0 0 auto;
+                width: 100%;
+                height: 350px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+                        /* --- Preloader Styles --- */
+            #preloader {
+                position: fixed; /* Đè lên toàn bộ trang */
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: #001428; /* Màu nền giống trang của bạn */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999; /* Luôn nằm trên cùng */
+                color: #fff;
+                font-family: 'Courier New', monospace;
+                font-size: 18px;
+                font-weight: bold;
+                text-align: center;
+                
+                /* Hiệu ứng mờ dần khi ẩn đi */
+                transition: opacity 0.75s ease, visibility 0.75s ease;
+                visibility: visible;
+                opacity: 1;
+            }
+
+            #preloader .loader-content {
+                /* (Không bắt buộc) Thêm hiệu ứng nhấp nháy nhẹ */
+                animation: pulse 1.5s infinite alternate;
+            }
+
+            #preloader span {
+                display: block;
+                font-size: 12px;
+                font-weight: normal;
+                opacity: 0.7;
+                letter-spacing: 4px; /* Giãn cách chữ giống ảnh mẫu */
+                margin-top: 5px;
+            }
+
+            /* Thêm hiệu ứng dấu chấm "..." cho chữ LOADING */
+            #preloader span::after {
+                content: '.';
+                animation: dots 1.4s infinite;
+                display: inline-block;
+                width: 1.5em; /* Dành không gian cho 3 dấu chấm */
+                text-align: left;
+            }
+
+            /* Lớp này sẽ được JS thêm vào để ẩn preloader */
+            #preloader.hidden {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            /* --- Keyframes cho hiệu ứng --- */
+            @keyframes dots {
+                0%, 20% { content: '.'; }
+                40% { content: '..'; }
+                60% { content: '...'; }
+                80%, 100% { content: '.'; } /* Lặp lại */
+            }
+
+            @keyframes pulse {
+                from { opacity: 0.7; }
+                to { opacity: 1; }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-content">
+            linhlekha.
+            <span>LOADING</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            linhlekha.
+            <span>PORTFOLIO 25</span>
+        </div>
+        <ul>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+            <li><a href="#" class="nav-resume">RESUME</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <!-- Phần text bên phải giữa màn hình -->
+            <div class="hero-center">
+                <div class="hero-text">
+                    Not just <strong>PIXELS</strong>–<br>
+                    stories in motion.
+                </div>
+            </div>
+
+            <!-- Phần title bên dưới trái -->
+            <div class="hero-bottom">
+                <h1 class="hero-title">
+                    <span class="light">CREATIVE</span> DESIGNER
+                </h1>
+                <h2 class="hero-subtitle">AND DEVELOPER.</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">ABOUT <span>ME</span></h2>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="about-image-placeholder">
+                    <img src="./Images/by nano.png" alt="About me" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+            <div class="about-text">
+                <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="projects-header">
+            <h2 class="projects-title">&lt;/ PROJECTS &gt;</h2>
+            <p class="projects-desc">
+                Mỗi dự án tôi tạo ra đều có một câu chuyện đằng sau. Không chỉ đơn thuần là "tạo ra một trang web", mà là quá trình khám phá một ý tưởng, thử nghiệm, thất bại vài lần, và cuối cùng là chứng kiến nó thành hiện thực trên màn hình.
+            </p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-card-placeholder">[Dự án 1]</div>
+            </div>
+            <div class="project-card">
+                <div class="project-card-placeholder">[Dự án 2]</div>
+            </div>
+            <div class="project-card">
+                <div class="project-card-placeholder">[Dự án 3]</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">CONTACT</h2>
+        <div class="contact-content">
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>LET'S COLLABORATE</h3>
+                    <p>Bạn có ý tưởng dự án thú vị? Hay đang tìm kiếm một đối tác để biến tầm nhìn của bạn thành hiện thực? Hãy liên hệ với tôi để cùng nhau tạo ra những điều tuyệt vời.</p>
+                    <a href="#" class="btn">GET IN TOUCH</a>
+                </div>
+                <div class="contact-item">
+                    <h3>INFORMATION</h3>
+                    <p>Nếu bạn muốn trao đổi thêm về các dự án, dịch vụ, hoặc chỉ đơn giản là muốn kết nối, đừng ngần ngại liên hệ qua các kênh bên dưới. Tôi luôn sẵn sàng lắng nghe và chia sẻ.</p>
+                    <p>Email: linhlekha@example.com</p>
+                    <p>Phone: +84 123 456 789</p>
+                </div>
+                <div class="contact-item">
+                    <h3>FOLLOW ME</h3>
+                    <p>Theo dõi tôi trên mạng xã hội để cập nhật những dự án mới nhất, tips & tricks về design và development, cũng như những chia sẻ về hành trình sáng tạo của tôi.</p>
+                    <a href="#" class="social-link">BEHANCE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Thank you for visiting my portfolio. This website was made with love by me.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        // document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        //     anchor.addEventListener('click', function (e) {
+        //         e.preventDefault();
+        //         const target = document.querySelector(this.getAttribute('href'));
+        //         if (target) {
+        //             target.scrollIntoView({
+        //                 behavior: 'smooth',
+        //                 block: 'start'
+        //             });
+        //         }
+        //     });
+        // });
+
+        // --- Preloader Logic ---
+    const preloader = document.getElementById('preloader');
+
+    // Ẩn thanh cuộn của trang khi đang loading
+    document.body.style.overflow = 'hidden';
+
+    window.addEventListener('load', () => {
+        if (preloader) {
+            preloader.classList.add('hidden');
+            
+            // Chờ hiệu ứng mờ (0.75s) kết thúc rồi mới cho phép cuộn
+            setTimeout(() => {
+                document.body.style.overflow = 'auto';
+            }, 750); 
+        } else {
+            // Trường hợp không tìm thấy preloader, bật cuộn lại ngay
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+// --- Parallax & Scroll Effects ---
+    
+    // Đổi tên biến 'hero' thành 'heroContent' cho rõ nghĩa
+    const heroContent = document.querySelector('.hero-content'); 
+    // Thêm dòng này để lấy cả section hero
+    const heroSection = document.querySelector('.hero'); 
+    let ticking = false;
+
+    function updateHeroParallax() {
+        const scrolled = window.pageYOffset;
+        
+        // 1. Hiệu ứng Parallax cho NỘI DUNG (như cũ)
+        if (heroContent) {
+            // Di chuyển nội dung với tốc độ 0.5
+            heroContent.style.transform = `translateY(${scrolled * 0.5}px)`; 
+            heroContent.style.opacity = 1 - scrolled / 600;
+        }
+
+        // 2. Hiệu ứng Parallax cho ẢNH NỀN (PHẦN MỚI)
+        if (heroSection) {
+            // Di chuyển ảnh nền với tốc độ 0.3 (chậm hơn nội dung)
+            // Bằng cách thay đổi vị trí Y của background
+            heroSection.style.backgroundPositionY = `${scrolled * 0.3}px`; 
+        }
+
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateHeroParallax);
+            ticking = true;
+        }
+    });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+
+        document.querySelectorAll('.section-title, .projects-title, .about-content, .project-card, .contact-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
